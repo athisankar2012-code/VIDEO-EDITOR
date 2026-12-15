@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Studio Ultra 2.0</title>
+<style>
+:root{--bg:#080b13;--panel:#111827;--panel2:#182235;--line:#2a3850;--txt:#f4f7ff;--muted:#9ba9c0;--purple:#8b5cf6;--blue:#3978f6;--cyan:#22d3ee}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d2540 0%,var(--bg) 55%);color:var(--txt);font:14px/1.45 system-ui,Arial,sans-serif}button,input,select{font:inherit}button{border:1px solid var(--line);background:#202c42;color:var(--txt);padding:9px 12px;border-radius:9px;cursor:pointer;transition:.18s}button:hover{border-color:var(--purple);transform:translateY(-1px)}button:disabled{opacity:.5;cursor:not-allowed;transform:none}.primary{background:linear-gradient(115deg,#7c3aed,#2563eb);border:0;font-weight:750}.app{max-width:1550px;margin:auto;padding:16px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.brand{font-weight:950;font-size:21px;letter-spacing:.6px}.brand span{color:#a78bfa}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.layout{display:grid;grid-template-columns:225px minmax(0,1fr) 270px;gap:13px}.panel{background:linear-gradient(160deg,#141c2c,#0f1522);border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0;box-shadow:0 10px 35px #0002}.panel h3{margin:0 0 12px;font-size:14px}.stage{display:flex;flex-direction:column;gap:12px}.preview{min-height:280px;max-height:58vh;background:#03050a;border:1px solid var(--line);border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}.preview video{display:none;max-width:100%;max-height:58vh;background:#000}.preview video.ready{display:block}.empty{text-align:center;color:var(--muted);padding:25px}.empty .big{font-size:44px}.empty.hidden{display:none}.status,.rowline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px}.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:10px}.controls input{flex:1;min-width:100px}.tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tool{min-height:64px;text-align:left;display:flex;flex-direction:column;gap:4px}.tool b{font-size:12px}.tool small{font-size:10px;color:var(--muted)}.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-size:11px;color:var(--muted)}input[type=text],input[type=number],select{width:100%;background:#0a101b;border:1px solid var(--line);color:var(--txt);padding:9px;border-radius:8px}input[type=range]{width:100%;accent-color:var(--purple)}input[type=file]{width:100%;font-size:11px;color:var(--muted)}.section{border-top:1px solid var(--line);padding-top:12px;margin-top:13px}.hint{font-size:11px;color:var(--muted);line-height:1.5}.wide{width:100%}.pill{border:1px solid var(--line);border-radius:20px;padding:3px 8px;color:var(--muted);font-size:10px}.timeline{background:#0b111d;border:1px solid var(--line);border-radius:12px;padding:12px}.track{display:flex;align-items:center;gap:9px;margin:10px 0}.track label{width:58px;color:var(--muted);font-size:10px}.trackbar{height:32px;flex:1;min-width:0;background:#1d2c47;border:1px solid #354967;border-radius:7px;display:flex;align-items:center;padding:0 9px;color:#c4b5fd;font-size:11px;overflow:hidden;white-space:nowrap}.trackbar.audio{background:#10313b;color:#67e8f9;border-color:#1b5965}.trackbar.texttrack{background:#32244a;color:#d8b4fe;border-color:#55357a}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.meter{height:5px;background:#253149;border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan))}.tag{font-size:10px;color:#c4b5fd}.preview-text{position:absolute;pointer-events:none;left:50%;bottom:12%;transform:translateX(-50%);font-weight:800;text-align:center;text-shadow:0 2px 5px #000,0 0 8px #000;max-width:90%;white-space:pre-wrap}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#202b40;border:1px solid #50617e;border-radius:10px;padding:10px 15px;display:none;z-index:9}.toast.show{display:block}.danger{color:#fca5a5}canvas{display:none}
+@media(max-width:1000px){.layout{grid-template-columns:1fr 1fr}.stage{grid-column:1/-1;grid-row:1}.layout>.panel:first-child{grid-column:1}.layout>.panel:last-child{grid-column:2}}
+@media(max-width:620px){.app{padding:9px}.layout{grid-template-columns:1fr}.stage{grid-column:1;grid-row:1}.layout>.panel:first-child,.layout>.panel:last-child{grid-column:1}.preview{min-height:205px}.brand{font-size:18px}}
+</style></head>
+<body><div class="app">
+<header class="top"><div class="brand">▶ VIDEO <span>STUDIO</span> ULTRA <span class="pill">2.0</span></div><div class="top-actions"><button id="newBtn">＋ New</button><button id="saveProjectBtn">Save project</button><button class="primary" id="exportBtn">Export video ↗</button></div></header>
+<div class="layout">
+<aside class="panel">
+<h3>Import media</h3>
+<div class="field"><label>Video file</label><input id="videoFile" type="file" accept="video/*"></div>
+<div class="field"><label>Music / audio file</label><input id="audioFile" type="file" accept="audio/*"></div>
+<div class="field"><label>Image overlay (optional)</label><input id="imageFile" type="file" accept="image/*"></div>
+<div class="section"><h3>Editing tools</h3><div class="tools">
+<button class="tool" data-tool="trim"><b>✂ Trim & split</b><small>Choose export range</small></button>
+<button class="tool" data-tool="look"><b>◐ Colour studio</b><small>Filters and grading</small></button>
+<button class="tool" data-tool="text"><b>T Titles</b><small>Text overlay</small></button>
+<button class="tool" data-tool="audio"><b>♫ Audio mixer</b><small>Music and volume</small></button>
+<button class="tool" data-tool="speed"><b>↗ Speed</b><small>Slow / fast</small></button>
+<button class="tool" data-tool="canvas"><b>▣ Canvas</b><small>Aspect and rotate</small></button>
+<button class="tool" data-tool="image"><b>▧ Overlay</b><small>Add an image</small></button>
+<button class="tool" data-tool="tools"><b>✧ Quick tools</b><small>Snapshot and reset</small></button>
+</div></div>
+<div class="section"><h3>Music sources</h3><button class="wide" id="spotifyBtn">Open Spotify ↗</button><button class="wide" style="margin-top:7px" id="freeMusicBtn">Find free-to-use music ↗</button><p class="hint">Spotify tracks cannot be directly extracted or exported by this editor. Import an audio file you have permission to use.</p></div>
+</aside>
+<main class="stage">
+<div class="panel">
+<div class="status"><b id="fileName">No video loaded</b><span id="duration">00:00 / 00:00</span></div>
+<div class="preview" id="preview"><div class="empty" id="empty"><div class="big">🎬</div><b>Your editing preview</b><p>Upload a video to begin your project.</p><button class="primary" id="chooseBtn">Choose video</button></div><video id="video" playsinline></video><div id="textPreview" class="preview-text"></div></div>
+<div class="controls"><button id="playBtn">▶ Play</button><button id="stopBtn">■ Stop</button><button id="muteBtn">🔊</button><input id="seek" type="range" min="0" max="100" value="0"><span id="now" class="hint">00:00</span><button id="snapshotBtn">📷 Snapshot</button></div>
+<div class="meter" style="margin-top:9px"><i id="progress"></i></div>
+</div>
+<div class="timeline"><div class="status"><b>Multi-track timeline view</b><span>Video · Audio · Titles · Overlay</span></div>
+<div class="track"><label>VIDEO</label><div class="trackbar" id="videoTrack">Your video clip will appear here</div></div>
+<div class="track"><label>AUDIO</label><div class="trackbar audio" id="audioTrack">Import music to add an audio track</div></div>
+<div class="track"><label>TITLE</label><div class="trackbar texttrack" id="titleTrack">Your title appears here</div></div>
+<div class="track"><label>IMAGE</label><div class="trackbar" id="imageTrack">Optional image overlay</div></div>
+<p class="hint">The timeline displays your media tracks. This browser editor exports one video clip with audio, text and image overlays.</p></div>
+</main>
+<aside class="panel"><h3 id="settingsTitle">Inspector</h3><div id="settings"><p class="hint">Choose a tool to adjust its settings. Your original media remains on your device.</p>
+<div class="section"><h3>Project details</h3><div class="field"><label>Project name</label><input id="projectName" type="text" value="My video project"></div><span class="pill">LOCAL PROCESSING</span><p class="hint">No account or upload required. Export is WebM in supported browsers.</p></div></div></aside>
+</div></div><div class="toast" id="toast"></div><canvas id="renderCanvas"></canvas>
+<script>
+const $=id=>document.getElementById(id), video=$('video'),canvas=$('renderCanvas'),ctx=canvas.getContext('2d');
+let vFile=null,vURL=null,aFile=null,aURL=null,audio=null,img=null,imgURL=null;
+let start=0,end=0,filter='none',brightness=100,contrast=100,saturation=100,rotation=0,flip=false,ratio='original',speed=1;
+let title='',titleSize=34,titleColor='#ffffff',titlePosition=85,videoVol=1,musicVol=.7,musicFade=0,muted=false;
+let audioCtx=null,recorder=null,recording=false,raf=0,projectSaved=false;
+const fmt=n=>{if(!isFinite(n))return'00:00';let m=Math.floor(n/60),s=Math.floor(n%60);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
+function setVideo(f){if(!f)return;vFile=f;if(vURL)URL.revokeObjectURL(vURL);vURL=URL.createObjectURL(f);video.src=vURL;video.load();$('fileName').textContent=f.name;$('videoTrack').textContent=f.name;$('empty').classList.add('hidden');video.classList.add('ready');}
+$('videoFile').onchange=e=>setVideo(e.target.files[0]);$('chooseBtn').onclick=()=>$('videoFile').click();
+video.onloadedmetadata=()=>{start=0;end=video.duration;$('seek').max=video.duration;$('duration').textContent=fmt(0)+' / '+fmt(video.duration);$('videoTrack').textContent=(vFile?.name||'Video')+' · '+fmt(video.duration);};
+video.ontimeupdate=()=>{if(!recording&&end&&video.currentTime>=end){video.pause();video.currentTime=end;}$('seek').value=video.currentTime||0;$('now').textContent=fmt(video.currentTime);$('duration').textContent=fmt(video.currentTime)+' / '+fmt(video.duration);$('progress').style.width=(video.duration?video.currentTime/video.duration*100:0)+'%';};
+$('playBtn').onclick=()=>{if(!video.src)return toast('Upload a video first');if(video.paused){if(video.currentTime>=end)video.currentTime=start;video.play();$('playBtn').textContent='❚❚ Pause'}else video.pause()};
+video.onpause=()=>{$('playBtn').textContent='▶ Play'};$('stopBtn').onclick=()=>{video.pause();video.currentTime=start};
+$('seek').oninput=e=>{if(video.duration)video.currentTime=+e.target.value};
+$('muteBtn').onclick=()=>{muted=!muted;video.muted=muted;$('muteBtn').textContent=muted?'🔇':'🔊'};
+$('audioFile').onchange=e=>{let f=e.target.files[0];if(!f)return;aFile=f;if(aURL)URL.revokeObjectURL(aURL);aURL=URL.createObjectURL(f);audio=new Audio(aURL);audio.loop=true;$('audioTrack').textContent=f.name;toast('Music added to timeline')};
+$('imageFile').onchange=e=>{let f=e.target.files[0];if(!f)return;if(imgURL)URL.revokeObjectURL(imgURL);imgURL=URL.createObjectURL(f);img=new Image();img.src=imgURL;$('imageTrack').textContent=f.name;toast('Image overlay added')};
+$('spotifyBtn').onclick=()=>window.open('https://open.spotify.com/','_blank','noopener');$('freeMusicBtn').onclick=()=>window.open('https://pixabay.com/music/','_blank','noopener');
+const field=(l,h)=>`<div class="field"><label>${l}</label>${h}</div>`;
+function tool(name){$('settingsTitle').textContent=name+' settings';let box=$('settings');
+if(name==='trim')box.innerHTML=field('Start (seconds)',`<input id="s" type="number" min="0" step=".1" value="${start}">`)+field('End (seconds)',`<input id="e" type="number" min="0" step=".1" value="${end}">`)+`<button class="primary wide" id="applyTrim">Apply range</button><p class="hint">Only the selected range is included in the export. Use the preview seek bar to inspect moments.</p>`;
+if(name==='look')box.innerHTML=field('Preset',`<select id="preset"><option value="none">Original</option><option value="grayscale(1)">Black & white</option><option value="sepia(1)">Vintage</option><option value="contrast(1.25) saturate(1.25)">Cinematic</option><option value="saturate(1.8)">Vibrant</option><option value="brightness(1.18)">Bright</option></select>`)+field('Brightness',`<input id="bright" type="range" min="50" max="160" value="${brightness}">`)+field('Contrast',`<input id="cont" type="range" min="50" max="180" value="${contrast}">`)+field('Saturation',`<input id="sat" type="range" min="0" max="200" value="${saturation}">`)+`<button id="resetLook" class="wide">Reset colour</button>`;
+if(name==='text')box.innerHTML=field('Title text',`<input id="titleInput" type="text" maxlength="120" placeholder="Enter your title" value="${title.replaceAll('"','&quot;')}">`)+field('Text size',`<input id="titleSize" type="range" min="16" max="80" value="${titleSize}">`)+field('Text colour',`<input id="titleColor" type="color" value="${titleColor}">`)+field('Vertical position',`<input id="titlePos" type="range" min="10" max="95" value="${titlePosition}">`)+`<button id="clearTitle" class="wide">Remove title</button>`;
+if(name==='audio')box.innerHTML=field('Video sound',`<input id="vv" type="range" min="0" max="1" step=".05" value="${videoVol}">`)+field('Music volume',`<input id="mv" type="range" min="0" max="1" step=".05" value="${musicVol}">`)+field('Music fade-in (seconds)',`<input id="fade" type="number" min="0" max="15" step=".5" value="${musicFade}">`)+`<button id="previewMusic" class="wide">▶ Preview music</button><p class="hint">Music loops if it is shorter than your selected video range.</p>`;
+if(name==='speed')box.innerHTML=field('Playback speed',`<select id="speedSelect"><option value=".5">0.5× Slow</option><option value=".75">0.75×</option><option value="1">1× Normal</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2× Fast</option></select>`)+`<p class="hint">Speed changes the clip playback and exported duration.</p>`;
+if(name==='canvas')box.innerHTML=field('Aspect ratio',`<select id="ratio"><option value="original">Original</option><option value="16:9">16:9 Landscape</option><option value="9:16">9:16 Portrait / Reels</option><option value="1:1">1:1 Square</option><option value="4:5">4:5 Social</option></select>`)+field('Rotation',`<select id="rotate"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select>`)+`<button id="flip" class="wide">Flip horizontally: ${flip?'ON':'OFF'}</button>`;
+if(name==='image')box.innerHTML=`<p class="hint">Choose an image using Import media. It will be placed in the centre of the video.</p>`+field('Image size',`<input id="imgSize" type="range" min="10" max="70" value="30">`)+`<button id="removeImage" class="wide">Remove image overlay</button>`;
+if(name==='tools')box.innerHTML=`<button id="snap" class="wide">📷 Save preview snapshot</button><button id="resetAll" class="wide" style="margin-top:8px">Reset all visual edits</button><p class="hint">Snapshot saves the current video frame with your title and image overlay.</p>`;
+if(name==='trim')$('applyTrim').onclick=()=>{let s=+$('s').value,e=+$('e').value;if(!video.duration||s<0||e<=s||e>video.duration)return toast('Enter a valid start and end');start=s;end=e;video.currentTime=s;toast('Trim range applied')};
+if(name==='look'){$('preset').onchange=e=>{filter=e.target.value;applyFilter()};$('bright').oninput=e=>{brightness=+e.target.value;applyFilter()};$('cont').oninput=e=>{contrast=+e.target.value;applyFilter()};$('sat').oninput=e=>{saturation=+e.target.value;applyFilter()};$('resetLook').onclick=()=>{filter='none';brightness=contrast=saturation=100;applyFilter();tool('look')}}
+if(name==='text'){$('titleInput').oninput=e=>{title=e.target.value;updateText()};$('titleSize').oninput=e=>{titleSize=+e.target.value;updateText()};$('titleColor').oninput=e=>{titleColor=e.target.value;updateText()};$('titlePos').oninput=e=>{titlePosition=+e.target.value;updateText()};$('clearTitle').onclick=()=>{title='';updateText();tool('text')}}
+if(name==='audio'){$('vv').oninput=e=>{videoVol=+e.target.value;video.volume=videoVol};$('mv').oninput=e=>musicVol=+e.target.value;$('fade').oninput=e=>musicFade=+e.target.value;$('previewMusic').onclick=()=>{if(!audio)return toast('Import music first');audio.paused?audio.play():audio.pause();$('previewMusic').textContent=audio.paused?'▶ Preview music':'❚❚ Pause music'}}
+if(name==='speed')$('speedSelect').onchange=e=>{speed=+e.target.value;video.playbackRate=speed};
+if(name==='canvas'){$('ratio').onchange=e=>ratio=e.target.value;$('rotate').onchange=e=>rotation=+e.target.value;$('flip').onclick=()=>{flip=!flip;$('flip').textContent='Flip horizontally: '+(flip?'ON':'OFF')}}
+if(name==='image'){$('imgSize').oninput=e=>canvas.dataset.imgSize=e.target.value;$('removeImage').onclick=()=>{img=null;$('imageTrack').textContent='Optional image overlay';toast('Image overlay removed')}}
+if(name==='tools'){$('snap').onclick=saveSnapshot;$('resetAll').onclick=()=>{filter='none';brightness=contrast=saturation=100;rotation=0;flip=false;ratio='original';title='';titleSize=34;updateText();applyFilter();toast('Visual edits reset')}}
+}
+function applyFilter(){video.style.filter=`${filter==='none'?'':filter+' ' }brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%)`}
+function updateText(){$('textPreview').textContent=title;$('textPreview').style.fontSize=titleSize+'px';$('textPreview').style.color=titleColor;$('textPreview').style.bottom=(100-titlePosition)+'%';$('titleTrack').textContent=title||'Your title appears here'}
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>tool(b.dataset.tool));
+function drawFrame(){
+ if(!video.videoWidth)return;
+ let vw=video.videoWidth,vh=video.videoHeight,rot=rotation*Math.PI/180,sw=(rotation%180===0)?vw:vh,sh=(rotation%180===0)?vh:vw;
+ let ar=ratio==='original'?sw/sh:ratio==='16:9'?16/9:ratio==='9:16'?9/16:ratio==='1:1'?1:4/5;
+ let H=720,W=Math.round(H*ar);canvas.width=W;canvas.height=H;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+ let scale=Math.min(W/sw,H/sh),dw=sw*scale,dh=sh*scale;
+ ctx.save();ctx.translate(W/2,H/2);ctx.rotate(rot);ctx.scale(flip?-1:1,1);ctx.filter=`${filter==='none'?'':filter+' '}brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%)`;ctx.drawImage(video,-vw*scale/2,-vh*scale/2,vw*scale,vh*scale);ctx.restore();ctx.filter='none';
+ if(img&&img.complete){let iw=img.naturalWidth,ih=img.naturalHeight,sz=+(canvas.dataset.imgSize||30)/100,sc=Math.min(W*sz/iw,H*sz/ih),iw2=iw*sc,ih2=ih*sc;ctx.drawImage(img,(W-iw2)/2,(H-ih2)/2,iw2,ih2)}
+ if(title){let fs=titleSize*H/720;ctx.font=`800 ${fs}px system-ui,Arial`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=Math.max(2,fs/10);ctx.strokeStyle='#000';ctx.fillStyle=titleColor;let y=H*titlePosition/100;ctx.strokeText(title,W/2,y,W*.9);ctx.fillText(title,W/2,y,W*.9)}
+}
+function drawLoop(){if(!recording)return;drawFrame();raf=requestAnimationFrame(drawLoop)}
+function saveSnapshot(){if(!video.videoWidth)return toast('Upload a video first');drawFrame();canvas.toBlob(b=>{if(!b)return;let u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='video-studio-snapshot.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)},'image/png')}
+$('snapshotBtn').onclick=saveSnapshot;
+async function initAudio(){audioCtx=new(window.AudioContext||window.webkitAudioContext)();let dest=audioCtx.createMediaStreamDestination();let vs=audioCtx.createMediaElementSource(video),vg=audioCtx.createGain();vg.gain.value=muted?0:videoVol;vs.connect(vg);vg.connect(dest);vg.connect(audioCtx.destination);
+if(audio){let as=audioCtx.createMediaElementSource(audio),ag=audioCtx.createGain();as.connect(ag);ag.connect(dest);ag.connect(audioCtx.destination);audio.currentTime=0;ag.gain.setValueAtTime(0,audioCtx.currentTime);if(musicFade>0)ag.gain.linearRampToValueAtTime(musicVol,audioCtx.currentTime+musicFade);else ag.gain.setValueAtTime(musicVol,audioCtx.currentTime);await audio.play()}
+await audioCtx.resume();return dest}
+$('exportBtn').onclick=async()=>{
+ if(!video.src)return toast('Upload a video first');if(!window.MediaRecorder||!canvas.captureStream)return toast('Export unsupported in this browser. Try Chrome.');if(recording)return;
+ if(!end||end<=start)end=video.duration;
+ let oldTime=video.currentTime,oldRate=video.playbackRate;
+ try{
+ recording=true;$('exportBtn').disabled=true;$('exportBtn').textContent='Exporting…';video.pause();video.playbackRate=speed;video.currentTime=start;await new Promise(resolve=>{let fn=()=>{video.removeEventListener('seeked',fn);resolve()};video.addEventListener('seeked',fn);setTimeout(resolve,700)});
+ let dest=await initAudio();await video.play();drawLoop();
+ let stream=canvas.captureStream(30);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+ let mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+ recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);let chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};let stopped=new Promise(resolve=>recorder.onstop=resolve);recorder.start(1000);
+ let checker=setInterval(()=>{if(video.currentTime>=end||video.ended){clearInterval(checker);video.pause();recorder.stop()}},100);await stopped;
+ recording=false;cancelAnimationFrame(raf);if(audio)audio.pause();await audioCtx.close();audioCtx=null;
+ let blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(($('projectName')?.value||'edited-video').trim()||'edited-video')+'.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ video.currentTime=Math.min(oldTime,video.duration);video.playbackRate=oldRate;toast('Export complete — WebM video downloaded');
+ }catch(err){console.error(err);toast('Export failed. Try a shorter clip or reload Chrome.');if(audioCtx){try{await audioCtx.close()}catch(e){}audioCtx=null}}
+ finally{recording=false;cancelAnimationFrame(raf);$('exportBtn').disabled=false;$('exportBtn').textContent='Export video ↗'}
+};
+$('saveProjectBtn').onclick=()=>{let data={projectName:$('projectName').value,videoName:vFile?.name||'',audioName:aFile?.name||'',start,end,title,titleSize,titleColor,titlePosition,filter,brightness,contrast,saturation,speed,ratio,rotation,flip,videoVol,musicVol,musicFade};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='video-studio-project.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Project settings saved as JSON. Keep your original media files too.')};
+$('newBtn').onclick=()=>{if(!confirm('Start a new project? This clears the current editor.'))return;location.reload()};
+</script></body></html>
